@@ -3,11 +3,7 @@
 function profileGetController(action, req) {
     switch (action) {
         case "findAll": {
-            return {
-                // params: req?.parameters,
-                // profiles: findAll("Profiles")
-                ...findAll("Profiles")
-            };
+            return findAll("Profiles");
         }
         case "findById": {
             const { profileID } = req.parameter;
@@ -120,6 +116,16 @@ function profilePostController(action, req) {
             }
 
             return updateById(profileID, "Profiles", item);
+        }
+        case "imgSave": {
+            // POSTMAN
+            // {
+            //     "authorization": "Basic U2VyZ2V5OjEyMw==",
+            //     "fileName": "my-image.webp",
+            //     "mimeType": "image/webp",
+            //     "base64": "UklGRiIAAABXRUJQVlA4IBYAAAAwAQCdASoBAAEADsD+JaQAA3AAAAAA"
+            // }
+            return imgGglSaver(req);
         }
         default: {
             throw new Error("something goes wrong (usr pst def)");

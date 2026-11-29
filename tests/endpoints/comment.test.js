@@ -35,13 +35,13 @@ describe('Comments Endpoint tests', () => {
     expect(res.status).toBe('successfully created');
 
     // isObject
-    expect(typeof res.retData).toBe('object');
-    expect(res.retData).not.toBeNull();
-    expect(Array.isArray(res.retData)).toBe(false);
+    expect(typeof res.data).toBe('object');
+    expect(res.data).not.toBeNull();
+    expect(Array.isArray(res.data)).toBe(false);
 
-    expect(res.retData).toMatchObject({ owner: "2" });
-    expect(res.retData).toMatchObject({ product_id: "1001" });
-    expect(res.retData).toMatchObject({ text: 'Waw' });
+    expect(res.data).toMatchObject({ owner: "2" });
+    expect(res.data).toMatchObject({ product_id: "1001" });
+    expect(res.data).toMatchObject({ text: 'Waw' });
 
   });
   test("read", () => {
@@ -58,16 +58,16 @@ describe('Comments Endpoint tests', () => {
     expect(res.status).toBe('success');
 
     // isArray
-    expect(Array.isArray(res.retData)).toBe(true);
+    expect(Array.isArray(res.data)).toBe(true);
 
     // isObject
-    expect(typeof res.retData[0]).toBe('object');
-    expect(res.retData[0]).not.toBeNull();
-    expect(Array.isArray(res.retData[0])).toBe(false);
+    expect(typeof res.data[0]).toBe('object');
+    expect(res.data[0]).not.toBeNull();
+    expect(Array.isArray(res.data[0])).toBe(false);
 
-    expect(res.retData[0]).toMatchObject({ owner: "1" });
-    expect(res.retData[0]).toMatchObject({ product_id: "1001" });
-    expect(res.retData[0]).toMatchObject({ text: 'super-proper' });
+    expect(res.data[0]).toMatchObject({ owner: "1" });
+    expect(res.data[0]).toMatchObject({ product_id: "1001" });
+    expect(res.data[0]).toMatchObject({ text: 'super-proper' });
 
   });
   test("read", () => {
@@ -84,16 +84,16 @@ describe('Comments Endpoint tests', () => {
     expect(res.status).toBe('success');
 
     // isArray
-    expect(Array.isArray(res.retData)).toBe(true);
+    expect(Array.isArray(res.data)).toBe(true);
 
     // isObject
-    expect(typeof res.retData[0]).toBe('object');
-    expect(res.retData[0]).not.toBeNull();
-    expect(Array.isArray(res.retData[0])).toBe(false);
+    expect(typeof res.data[0]).toBe('object');
+    expect(res.data[0]).not.toBeNull();
+    expect(Array.isArray(res.data[0])).toBe(false);
 
-    expect(res.retData[0]).toMatchObject({ owner: "1" });
-    expect(res.retData[0]).toMatchObject({ product_id: "1001" });
-    expect(res.retData[0]).toMatchObject({ text: 'super-proper' });
+    expect(res.data[0]).toMatchObject({ owner: "1" });
+    expect(res.data[0]).toMatchObject({ product_id: "1001" });
+    expect(res.data[0]).toMatchObject({ text: 'super-proper' });
 
   });
   test("update", () => {

@@ -50,11 +50,7 @@ function productPostController(action, req) {
                     throw new RetError(401, "ID in BODY failed");
                 }
 
-                return {
-                    // params: req?.parameters,
-                    // products: findById(productID, "Products")
-                    ...findById(body.ID, "Products")
-                };
+                return findById(body.ID, "Products");
             }
             catch (e) {
                 throw new RetError(401, "err: " + e);
@@ -83,11 +79,7 @@ function productPostController(action, req) {
 
                 const data = JSON.parse(body.data);
 
-                return {
-                    // params: req,
-                    // product: create(body, "Products")
-                    ...create(data, "Products")
-                };
+                return create(data, "Products");
             }
             catch (e) {
                 throw new RetError(401, "err: " + e);
@@ -100,25 +92,16 @@ function productPostController(action, req) {
                 throw new RetError(401, "product ID failed");
             }
 
-            return {
-                // params: req,
-                // products: deleteById(productID, "Products")
-                ...deleteById(productID, "Products")
-            };
+            return deleteById(productID, "Products");
         }
         case "updateById": {
-            // const {productID} = req.parameter;
             const { productID, ...item } = JSON.parse(req.postData.contents);
 
             if (!productID) {
                 throw new RetError(401, "product ID failed");
             }
 
-            return {
-                // params: req,
-                // products: updateById(productID, "Products", item)
-                ...updateById(productID, "Products", item)
-            };
+            return updateById(productID, "Products", item);
         }
         default: {
             throw new Error("something goes wrong (usr pst def)");

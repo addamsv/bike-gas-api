@@ -1,15 +1,7 @@
 "use strict";
 
-// function commentGetController(action, req) {
 function commentGetController(reqData) {
-
-
-
     /** service */
-    // switch (action) {
-    // case "findCommentByProductId": {
-    // const { id } = req.parameter;
-
     if (!reqData.id) {
         throw new Error("product ID in comments request is missed");
     }
@@ -17,29 +9,19 @@ function commentGetController(reqData) {
     const res = getAllByHeaderName(reqData.id, "product_id", "Comments");
 
     return res;
-    // }
-    // default: {
-    //     throw new RetError(401, e.message);
-    // }
-    // }
 }
 
+/**       create
+ * Authentication required
+ * see tests
+ * body: { "authorization": "{Basic xfgsSSfgs==} || {Bearer sdfgFWX.zxxEEs.dfsdf=}", ...params} }
+ */
 function commentPostController(action, req) {
     switch (action) {
-        /**       create
-         * Authentication required
-         * see tests
-         * body: { "authorization": "{Basic xfgsSSfgs==} || {Bearer sdfgFWX.zxxEEs.dfsdf=}", ...params} }
-         */
+
         case "create": {
             try {
-                // isAuth & role == "ROLE_ADMIN"
-                // const commentWithAdminRightData = 
                 isAuth(req);
-
-                // if (!commentWithAdminRightData.isSuccess) {
-                //     throw new Error("access denied");
-                // }
 
                 const body = JSON.parse(req.postData.contents);
 

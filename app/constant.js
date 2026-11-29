@@ -4,6 +4,8 @@ const ENV = {
     IS_TEST_MODE: true,
     USERS_COLLECTION_NAME: "Users",
     EMAIL: "swares@mail.ru",
+    IMG_GGL_BASE_URL: "https://lh3.googleusercontent.com/d/",
+    IMG_FOLDER_ID: "1BsLT0btyuIuw2zF3ms3wlYdectEqb-qT",
     BASIC_OAUTH: PropertiesService?.getScriptProperties()?.getProperty("BASIC_OAUTH"),
     SECRET_KEY: PropertiesService?.getScriptProperties()?.getProperty("SECRET_KEY")
 }

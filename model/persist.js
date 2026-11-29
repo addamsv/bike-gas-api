@@ -42,14 +42,14 @@ const create = (item = {}, collectionName = "") => {
         response = {
             collectionName,
             status: "successfully created",
-            retData: element,
+            data: element,
         };
     } catch (err) {
         response = {
             collectionName,
             status: "fail",
             message: err.message,
-            retData: null,
+            data: null,
         };
     } finally {
         _UNLOCK(lock);
@@ -83,7 +83,7 @@ const deleteById = (id, collectionName) => {
         _FLUSH();
 
         response = {
-            collectionName, status: "success", retData: element.data
+            collectionName, status: "success", data: element.data
         };
     } catch (err) {
         response = {
@@ -132,7 +132,7 @@ const updateById = (id, collectionName, item = {}) => {
 
         _FLUSH();
 
-        response = { collectionName, status: "success", retData: element };
+        response = { collectionName, status: "success", data: element };
     } catch (err) {
         response = {
             status: "fail",
@@ -170,7 +170,7 @@ const findById = (id, collectionName, isAuthRequired = false) => {
         }
     });
 
-    return { collectionName, status: isSuccess ? "success" : "fail", retData: element.data };
+    return { collectionName, status: isSuccess ? "success" : "fail", data: element.data };
 };
 
 const findAll = (collectionName = "", isAuthRequired = false) => {
@@ -182,10 +182,10 @@ const findAll = (collectionName = "", isAuthRequired = false) => {
         const [headerArr, ...rows] = _getData(collectionName);
 
         if (!headerArr) {
-            return { collectionName, status: "fail", retData: [], message: "there is no headers" };
+            return { collectionName, status: "fail", data: [], message: "there is no headers" };
         }
 
-        const retData = rows.map((el) => {
+        const data = rows.map((el) => {
             const object = {};
 
             headerArr.forEach((headerName, indx) => {
@@ -197,7 +197,7 @@ const findAll = (collectionName = "", isAuthRequired = false) => {
             return object;
         });
 
-        return { collectionName, status: retData ? "success" : "fail", retData };
+        return { collectionName, status: data ? "success" : "fail", data };
     } catch (e) {
         throw new Error(e.message);
     }
@@ -247,7 +247,7 @@ const getByHeaderName = (value, headerName, collectionName, isAuthRequired = fal
         }
     });
 
-    return { collectionName, status: isSuccess ? "success" : "fail", retData: element.data };
+    return { collectionName, status: isSuccess ? "success" : "fail", data: element.data };
 };
 
 const getAllByHeaderName = (value, headerName, collectionName, isAuthRequired = false) => {
@@ -258,7 +258,7 @@ const getAllByHeaderName = (value, headerName, collectionName, isAuthRequired = 
         throw new Error(`headers do not contain name: ${headerName}`);
     }
 
-    const retData = rows.reduce((acc, row) => {
+    const data = rows.reduce((acc, row) => {
         if (row[headerIndex] == value) {
             const item = {};
 
@@ -274,7 +274,7 @@ const getAllByHeaderName = (value, headerName, collectionName, isAuthRequired = 
         return acc;
     }, []);
 
-    return { collectionName, status: 'success', retData };
+    return { collectionName, status: 'success', data };
 };
 
 

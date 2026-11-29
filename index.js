@@ -22,11 +22,11 @@ function doPOST(req) {
     const rout = getReqData(req);
 
     switch (rout.collection) {
-        case "users": { return userPostController(rout.action, req); }
-        case "orders": { return orderPostController(rout.action, req); }
-        case "profiles": { return profilePostController(rout.action, req); }
         case "comments": { return commentPostController(rout.action, req); }
+        case "orders": { return orderPostController(rout.action, req); }
         case "products": { return productPostController(rout.action, req); }
+        case "profiles": { return profilePostController(rout.action, req); }
+        case "users": { return userPostController(rout.action, req); }
         default: { throw new Error("There is no POST route: " + endpoint); }
     }
 }

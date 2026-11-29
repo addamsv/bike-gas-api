@@ -13,7 +13,7 @@ describe('persist', () => {
     /*{
       collectionName: 'Users',
       status: 'success',
-      retData: {
+      data: {
         id: 4,
         user_name: 'Peter',
         user_pass: '99ffd43f750e9a08d493b9427f4629ed6954988a6a1a6f0f09a6014723d1213e',
@@ -24,11 +24,11 @@ describe('persist', () => {
 
     expect(result.collectionName).toBe('Users');
     expect(result.status).toBe('success');
-    expect(result.retData.id).toBe(4);
-    expect(result.retData.user_name).toBe('Peter');
-    expect(result.retData.user_pass).toBe(undefined);
-    expect(result.retData.user_role).toBe('qa');
-    expect(result.retData.user_email).toBe('a@a.a');
+    expect(result.data.id).toBe(4);
+    expect(result.data.user_name).toBe('Peter');
+    expect(result.data.user_pass).toBe(undefined);
+    expect(result.data.user_role).toBe('qa');
+    expect(result.data.user_email).toBe('a@a.a');
   });
 
   test("findAll", () => {
@@ -36,7 +36,7 @@ describe('persist', () => {
     /*{
       collectionName: 'Users',
       status: 'success',
-      retData: [
+      data: [
           {
             id: 1,
             user_name: 'Sergey',
@@ -55,9 +55,9 @@ describe('persist', () => {
 
     expect(result.collectionName).toBe('Users');
     expect(result.status).toBe('success');
-    expect(Array.isArray(result.retData)).toBe(true);
+    expect(Array.isArray(result.data)).toBe(true);
 
-    result.retData.forEach((user) => {
+    result.data.forEach((user) => {
       expect(user).toMatchObject({
         id: expect.any(Number),
         user_name: expect.any(String),
@@ -72,7 +72,7 @@ describe('persist', () => {
     /*{
       collectionName: 'Users',
       status: 'success',
-      retData: {
+      data: {
         id: 4,
         user_name: 'Peter',
         user_pass: '99ffd43f750e9a08d493b9427f4629ed6954988a6a1a6f0f09a6014723d1213e',
@@ -83,9 +83,9 @@ describe('persist', () => {
 
     expect(result.collectionName).toBe('Users');
     expect(result.status).toBe('success');
-    expect(typeof result === 'object' && result !== null && !Array.isArray(result.retData)).toBe(true);
+    expect(typeof result === 'object' && result !== null && !Array.isArray(result.data)).toBe(true);
 
-    expect(result.retData).toMatchObject({
+    expect(result.data).toMatchObject({
       id: 7,
       user_name: 'Polina',
       user_role: 'user',
@@ -106,8 +106,8 @@ describe('persist', () => {
 
     expect(result.collectionName).toBe('Users');
     expect(result.status).toBe('success');
-    expect(before.retData.user_name).toBe('Polina');
-    expect(after.retData.user_name).toBe('Vas');
+    expect(before.data.user_name).toBe('Polina');
+    expect(after.data.user_name).toBe('Vas');
   });
 
   test("deleteById", () => {
@@ -138,7 +138,7 @@ describe('persist', () => {
     /*{
       collectionName: 'Users',
       status: 'successfully created',
-      retData: {
+      data: {
         id: 'mws04yb7-tk4z',
         user_name: 'Sergy',
         user_pass: '',
@@ -154,7 +154,7 @@ describe('persist', () => {
 
     expect(result.collectionName).toBe('Users');
     expect(result.status).toBe('successfully created');
-    expect(result.retData).toMatchObject({
+    expect(result.data).toMatchObject({
       id: expect.any(String),
       user_name: 'Sergy',
       user_role: 'moderator',
@@ -166,7 +166,7 @@ describe('persist', () => {
       phone: "133-97-17"
     });
 
-    // result.retData.forEach((user) => {
+    // result.data.forEach((user) => {
     //   expect(user).toMatchObject({
     //     id: expect.any(Number),
     //     user_name: expect.any(String),

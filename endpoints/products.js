@@ -3,11 +3,35 @@
 function productGetController(action, req) {
     switch (action) {
         case "findAll": {
-            return {
-                // params: req?.parameters,
-                // products: findAll("Products")
-                ...findAll("Products")
-            };
+            const resData = findAll("Products");
+            const JSON_FIELDS = ['Author', 'Narrated', 'Translator', 'Genres', 'blocks'];
+
+            if (resData && Array.isArray(resData.data)) {
+                resData.data = resData.data.map((item) => {
+                    if (!item || typeof item !== 'object') return item;
+
+                    const parsedItem = { ...item };
+
+                    JSON_FIELDS.forEach((field) => {
+                        const value = parsedItem[field];
+
+                        if (typeof value === 'string' && value.trim() !== '') {
+                            try {
+                                const parsed = JSON.parse(value);
+                                parsedItem[field] = Array.isArray(parsed) ? parsed.filter(Boolean) : parsed;
+                            } catch (e) {
+                                parsedItem[field] = [];
+                            }
+                        } else if (!Array.isArray(value)) {
+                            parsedItem[field] = [];
+                        }
+                    });
+
+                    return parsedItem;
+                });
+            }
+
+            return resData;
         }
         case "findById": {
             const { productID } = req.parameter;

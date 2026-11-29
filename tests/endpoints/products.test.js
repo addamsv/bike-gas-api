@@ -1,4 +1,4 @@
-const { doPOST } = require('../../index');
+const { doPOST, doGET } = require('../../index');
 const { ENV } = require('../../app/constant');
 
 describe('Products Endpoint tests', () => {
@@ -63,6 +63,14 @@ describe('Products Endpoint tests', () => {
 
   });
   test("read", () => {
+    const res = doGET({
+      parameter: {
+        rout: "api/v1/products",
+        action: "findAll"
+      }
+    });
+
+    console.log(res)
   });
   test("update", () => {
   });
